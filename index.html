@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicolette International School | Affordable Cambridge Early Years & Primary, Kampala</title>
+  <meta name="description" content="Nicolette International School in Mpererwe, Kampala blends the Cambridge curriculum with Ugandan values for ages 2–9 — tiny classes of 8, project-based learning, and a true home away from home." />
+  <link rel="icon" type="image/png" href="https://ui-avatars.com/api/?name=N&background=43281C&color=F97316&size=64&bold=true" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Cardo:ital,wght@0,400;0,700;1,400&display=swap">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet">
+  </noscript>
+  <script type="module" src="/index.tsx"></script>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script>
+    // Intersection Observer for Scroll Animations
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1 // Trigger when 10% of the element is visible
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target); // Only animate once
+          }
+        });
+      }, observerOptions);
+
+      // Observe elements
+      const observeElements = () => {
+        const elements = document.querySelectorAll('.scroll-fade-up, .scroll-reveal-image, .scroll-scale-in');
+        elements.forEach(el => observer.observe(el));
+      };
+
+      // Run initially and observe DOM changes (for SPA navigation)
+      observeElements();
+
+      const mutationObserver = new MutationObserver(observeElements);
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
+    });
+  </script>
+</body>
+
+</html>
